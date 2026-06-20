@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>福岡七日行程 (完全自訂完美版)</title>
+<style>
+  :root{
+    --ink:#1f2a24;
+    --paper:#f3efe4;
+    --indigo:#2c3e50;
+    --indigo-deep:#1a2632;
+    --vermilion:#bc4b32;
+    --gold:#a8895a;
+    --line:#d8d0bd;
+    --card:#fbf9f3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.04) 1px, transparent 0);
+    background-size:18px 18px;
+    color:var(--ink);
+    font-family:"Hiragino Mincho ProN","Noto Serif TC",serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+  header{
+    padding:48px 0 28px;
+    border-bottom:2px solid var(--indigo);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:"Noto Sans TC",sans-serif;
+    letter-spacing:.25em;
+    font-size:12px;
+    color:var(--vermilion);
+    text-transform:uppercase;
+  }
+  h1{
+    font-size:38px;
+    margin:8px 0 6px;
+    color:var(--indigo-deep);
+    font-weight:700;
+  }
+  .sub{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:#5a5a4f;}
+  .stamp{
+    position:absolute; right:0; top:40px;
+    width:74px;height:74px;border:2px solid var(--vermilion);
+    border-radius:6px; color:var(--vermilion);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Sans TC",sans-serif; font-size:12px; font-weight:700;
+    transform:rotate(8deg); writing-mode:vertical-rl; letter-spacing:2px;
+    opacity:.85;
+  }
+  .hotel-bar{
+    margin-top:20px; padding:14px 16px;
+    background:var(--indigo); color:#fff;
+    border-radius:8px;
+    font-family:"Noto Sans TC",sans-serif; font-size:13px;
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  }
+  .hotel-bar a{color:#ffd9b3;text-decoration:none;border-bottom:1px dotted #ffd9b3;}
+  
+  nav.toc{
+    display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 10px;
+    font-family:"Noto Sans TC",sans-serif;
+  }
+  nav.toc a{
+    font-size:12.5px; color:var(--indigo-deep); text-decoration:none;
+    border:1px solid var(--line); padding:6px 10px; border-radius:20px;
+    background:var(--card);
+  }
+  nav.toc a:hover{border-color:var(--vermilion); color:var(--vermilion);}
+
+  .day{
+    margin-top:46px; background:var(--card);
+    border:1px solid var(--line); border-radius:10px;
+    overflow:hidden; box-shadow:0 1px 0 rgba(0,0,0,.02);
+    scroll-margin-top:20px;
+  }
+  .day-head{
+    display:flex; align-items:baseline; gap:14px;
+    padding:20px 22px 14px; border-bottom:1px dashed var(--line);
+  }
+  .day-num{
+    font-family:"Noto Sans TC",sans-serif; font-weight:700; font-size:13px;
+    color:var(--vermilion); letter-spacing:.1em;
+  }
+  .day-title{font-size:23px; color:var(--indigo-deep); font-weight:700;}
+  .day-date{margin-left:auto; font-family:"Noto Sans TC",sans-serif; font-size:12px; color:#8a8472;}
+
+  .day-body{padding:18px 22px 4px;}
+  .theme{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:#6b6552;margin-bottom:14px;}
+
+  /* 核心：精美行程卡片式欄位 */
+  .stop-card {
+    background:#fffefb; border:1px solid var(--line); border-radius:8px;
+    padding:16px; margin-bottom:14px; display:grid;
+    grid-template-columns:80px 1fr auto; gap:12px; align-items:start;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .stop-card input[type=text] {
+    font-family:"Noto Sans TC",sans-serif; border:1px solid transparent; padding:4px 6px; width:100%;
+    background:transparent; color:var(--ink); border-radius:4px; transition: all 0.2s;
+  }
+  .stop-card input[type=text]:hover { background:#f5f2e9; border-color:var(--line); }
+  .stop-card input[type=text]:focus { background:#fff; border-color:var(--indigo); outline:none; }
+  
+  .stop-card .ci-time { font-size:13px; font-weight:700; color:var(--gold); }
+  .stop-card .ci-place { font-size:16px; font-weight:700; color:var(--indigo-deep); }
+  .stop-card .ci-note { font-size:13px; color:#5a5547; grid-column:2 / span 1; margin-top:2px; }
+  
+  .stop-card .ci-del {
+    grid-column: 3; font-family:"Noto Sans TC",sans-serif; font-size:11px; color:#fff; background:#b3493a;
+    border:none; border-radius:5px; padding:6px 12px; cursor:pointer; opacity: 0.4; transition: opacity 0.2s;
+  }
+  .stop-card:hover .ci-del { opacity: 1; }
+  .stop-card .ci-del:hover { background:#9e3a2c; }
+
+  .stop-card .ci-meta {
+    grid-column: 2 / span 2; display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;
+  }
+  .stop-card .ci-link {
+    font-family:"Noto Sans TC",sans-serif; font-size:12px; text-decoration:none;
+    color:#fff; background:var(--indigo); padding:5px 12px; border-radius:5px; display:inline-block;
+  }
+  .stop-card .ci-link:hover { opacity:.85; }
+
+  .add-btn-wrap { padding:0 22px 14px; }
+  .add-btn{
+    font-family:"Noto Sans TC",sans-serif; font-size:13px; font-weight:700;
+    color:#fff; background:var(--indigo-deep); border:none; border-radius:6px;
+    padding:10px 18px; cursor:pointer;
+  }
+  .add-btn:hover{opacity:.85;}
+
+  .checklist{margin:10px 22px 14px; border-top:1px dashed var(--line); padding-top:10px;}
+  .check-item{
+    display:flex; align-items:center; gap:8px; font-family:"Noto Sans TC",sans-serif;
+    font-size:13px; padding:4px 0;
+  }
+  .check-item input{width:16px;height:16px;}
+
+  .note-box{margin-top:16px; padding:0 22px 22px;}
+  .note-box textarea{
+    width:100%; min-height:70px; resize:vertical;
+    font-family:"Noto Sans TC",sans-serif; font-size:13px;
+    border:1px solid var(--line); border-radius:6px; padding:10px;
+    background:#fffefb; color:var(--ink);
+  }
+  .note-meta{font-family:"Noto Sans TC",sans-serif;font-size:11px;color:#999;margin-top:4px;display:flex;justify-content:space-between;}
+
+  footer{margin-top:50px; text-align:center; font-family:"Noto Sans TC",sans-serif; font-size:11px; color:#9a9384;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="stamp">福岡<br>七日</div>
+    <div class="eyebrow">Fukuoka · 7 Days · Realtime Editable</div>
+    <h1>福岡漫遊七日</h1>
+    <div class="sub">滑鼠移到任何「時間、景點、備註」上即可直接點選修改，滑鼠移至卡片右側會出現「刪除」按鈕。</div>
+    <div class="hotel-bar">
+      🏨 住宿（七晚同一處）：1 Chome-15-26 Akasaka, Chuo Ward, Fukuoka, 810-0042
+      <a href="https://www.google.com/maps/search/?api=1&query=1+Chome-15-26+Akasaka%2C+Chuo+Ward%2C+Fukuoka%2C+810-0042" target="_blank">在 Google Map 開啟住宿位置 →</a>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#day1">Day 1 抵達・赤坂周邊</a>
+    <a href="#day2">Day 2 門司港</a>
+    <a href="#day3">Day 3 系島</a>
+    <a href="#day4">Day 4 由布院</a>
+    <a href="#day5">Day 5 別府</a>
+    <a href="#day6">Day 6 太宰府・福岡市區</a>
+    <a href="#day7">Day 7 賦歸</a>
+  </nav>
+
+  <script>
+    const dayDataTemplates = {
+      1: { title: "抵達福岡・赤坂、天神散策", date: "Fukuoka City", theme: "機場 → 飯店 Check-in → 天神／大名輕鬆逛街吃晚餐，調整時差不安排遠程行程。", stops: [
+        { time: "抵達", place: "福岡機場 → 赤坂飯店", note: "地下鐵機場線從「福岡空港」站到「赤坂」站約 11 分鐘，單程約 ¥260，不需轉乘。" },
+        { time: "午後", place: "大濠公園", note: "飯店步行可達的池畔公園，適合抵達當天散步放鬆。" },
+        { time: "晚間", place: "天神／大名 商圈", note: "地下鐵「赤坂」站到「天神」站僅 1 站，約 2 分鐘。屋台、居酒屋密集。" }
+      ]},
+      2: { title: "門司港懷舊一日遊", date: "Mojiko Retro", theme: "JR 鹿兒島本線從博多直達門司港，車程約 1 小時，可直接刷交通卡。", stops: [
+        { time: "09:00", place: "出發：地鐵赤坂 → JR博多駅 → 門司港駅", note: "先搭地鐵到博多駅（約4分），轉JR鹿兒島本線快速列車至門司港駅，約60-70分鐘，單程約¥1,140。" },
+        { time: "10:30", place: "門司港駅（復古建築）＋ 門司港懷舊地區", note: "舊大阪商船、舊門司三井俱樂部、藍翼門司吊橋，沿港邊步行即可逛完。" },
+        { time: "13:00", place: "午餐：燒咖哩（焼きカレー）", note: "門司港名物，沿港邊有多家店可選。" },
+        { time: "14:30", place: "關門海峽渡輪 → 下關（選擇性）", note: "想跨海到山口縣下關市可搭5分鐘渡輪，來回約¥800，不需要簽證手續，純國內景點。" },
+        { time: "17:30", place: "返回飯店", note: "門司港駅搭JR返回博多，再轉地鐵回赤坂。" }
+      ]},
+      3: { title: "系島（糸島）海景一日遊", date: "Itoshima", theme: "系島景點分散，公車班次不密集，建議搭JR筑肥線到「筑前前原駅」後轉「昭和巴士」。", stops: [
+        { time: "08:30", place: "出發：赤坂 → 博多／天神 → 筑前前原駅", note: "地鐵直通JR筑肥線可從天神南／姪浜直達筑前前原駅，約50分鐘。" },
+        { time: "10:00", place: "白系（白糸）瀑布 或 系島海岸線", note: "建議從前原駅轉昭和巴士前往「二見浦」「夫婦岩」沿岸一帶，車程約20-30分鐘。班次少，請事先查時刻表。" },
+        { time: "12:30", place: "午餐：系島牡蠣小屋／海景咖啡廳", note: "沿海一帶有許多面海咖啡廳（如 Cafe Ohashi、Sunset Cafe SUNSET），步行或巴士可達。" },
+        { time: "15:00", place: "系島神社 / 芥屋大門（時間允許）", note: "公車班次有限，建議以一個重點區域為主，避免來回奔波耗時。" },
+        { time: "18:00", place: "返回飯店", note: "搭乘交通工具返回赤坂飯店。" }
+      ]},
+      4: { title: "由布院溫泉鄉一日遊", date: "Yufuin", theme: "推薦搭乘觀光列車「由布院之森」(ゆふいんの森) 從博多直達由布院，約2小時5分，需事先預約指定席。", stops: [
+        { time: "08:00", place: "出發：赤坂 → 博多駅 → 由布院駅", note: "由布院之森號每日2-4班，單程約¥5,690（含特急費），建議提前在JR西日本網站或綠色窗口訂票。" },
+        { time: "10:30", place: "湯之坪街道（湯の坪街道）", note: "由布院駅步行即達的主要商店街，可吃可買可拍照，路程平緩好走。" },
+        { time: "12:30", place: "金鱗湖", note: "湯之坪街道步行約15分鐘可達，湖畔散步、午餐選擇多。" },
+        { time: "15:00", place: "日歸溫泉（足湯 or 入浴）", note: "不過夜也可體驗「日歸溫泉」，由布院駅周邊即有多家提供單次入浴。" },
+        { time: "17:00", place: "返回飯店", note: "搭乘特急列車返回博多並回到赤坂飯店。" }
+      ]},
+      5: { title: "別府地獄溫泉巡禮", date: "Beppu", theme: "JR特急「音速」(ソニック) 直達博多到別府，車程約2小時。市內主要靠「龜之井巴士」移動。", stops: [
+        { time: "08:00", place: "出發：赤坂 → 博多駅 → 別府駅", note: "JR音速號每小時1-2班，單程約¥7,000左右（含特急費），是當天往返中最快選項。" },
+        { time: "10:30", place: "地獄巡り（地獄溫泉巡禮）", note: "海地獄、血池地獄等7處地獄，從別府駅搭龜之井巴士約20分鐘抵達主要聚集區。建議買共通券。" },
+        { time: "13:00", place: "地獄蒸し工房（地獄蒸料理午餐）", note: "用溫泉蒸氣現蒸的鄉土料理，鐵輪溫泉區內。" },
+        { time: "15:30", place: "竹瓦溫泉（市區公共浴場）or 足湯", note: "返回別府駅周邊，體驗百年公共浴場或免費足湯。" },
+        { time: "17:30", place: "返回飯店", note: "搭乘音速號特急回到博多商圈。" }
+      ]},
+      6: { title: "太宰府 ＋ 福岡市區彈性日", date: "Dazaifu / Fukuoka City", theme: "最後一個完整日安排較輕鬆，太宰府天滿宮車程短，下午回市區購物或補吃美食。", stops: [
+        { time: "09:30", place: "太宰府天滿宮", note: "地鐵+西鐵電車從赤坂出發約40-50分鐘，於西鐵福岡（天神）轉乘西鐵太宰府線。" },
+        { time: "13:00", place: "梅枝餅 午餐／參道小吃", note: "太宰府名物烤麻糬餅，參道兩側多家可選。" },
+        { time: "15:00", place: "返回天神／大名 補貨購物", note: "回市區核心商圈進行藥妝、土產採購與補貨。" },
+        { time: "19:00", place: "屋台（中洲）最後一晚體驗", note: "中洲屋台街是福岡的招牌夜景，從赤坂步行或一站地鐵即可到達。" }
+      ]},
+      7: { title: "退房・賦歸", date: "Departure", theme: "整理行囊，前往機場辦理登機程序。", stops: [
+        { time: "上午", place: "飯店 Check-out → 福岡機場", note: "地鐵「赤坂」站直達「福岡空港」站，約11分鐘，無需轉乘，國際線需預留較多時間辦理出境。" }
+      ]}
+    };
+  </script>
+
+  <div id="days-container"></div>
+  <script>
+    const container = document.getElementById('days-container');
+    for(let d=1; d<=7; d++) {
+      const t = dayDataTemplates[d];
+      container.innerHTML += `
+        <section class="day" id="day${d}">
+          <div class="day-head">
+            <div class="day-num">DAY 0${d}</div>
+            <div class="day-title">${t.title}</div>
+            <div class="day-date">${t.date}</div>
+          </div>
+          <div class="day-body">
+            <div class="theme">${t.theme}</div>
+            <div id="custom-list-${d}"></div>
+          </div>
+          <div class="add-btn-wrap">
+            <button class="add-btn" onclick="addCustomStop(${d})">＋ 新增行程節點</button>
+          </div>
+          <div class="checklist" id="checklist-${d}"></div>
+          <div class="note-box">
+            <textarea id="note-day${d}" placeholder="共同筆記：訂位資訊、小叮嚀…"></textarea>
+            <div class="note-meta"><span>雲端即時共編欄位</span><span id="status-day${d}"></span></div>
+          </div>
+        </section>
+      `;
+    }
+  </script>
+
+  <footer>
+    福岡七日行程 ｜ 精美排版共編自訂版 ｜ 點擊各欄位與夥伴即時共同編輯
+  </footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+// 初始化 Firebase 連線設定
+const firebaseConfig = {
+  databaseURL: "https://fuku-7aec7-default-rtdb.firebaseio.com/"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const days = [1,2,3,4,5,6,7];
+
+// 如果資料庫是空的，將精美的初始推薦行程完整導入 Firebase 中
+db.ref('initialized_v2').once('value').then(snapshot => {
+  if (!snapshot.val()) {
+    let initialData = {};
+    days.forEach(d => {
+      initialData['custom-stops-day' + d] = dayDataTemplates[d].stops;
+    });
+    initialData['initialized_v2'] = true;
+    db.ref().update(initialData).then(() => { location.reload(); });
+  }
+});
+
+// 1. 載入文字筆記
+function loadNote(d){
+  const ta = document.getElementById('note-day'+d);
+  const status = document.getElementById('status-day'+d);
+  const noteRef = db.ref('note-day'+d);
+  noteRef.on('value', (snapshot) => {
+    if (document.activeElement !== ta) { ta.value = snapshot.val() || ''; }
+  });
+  let timer;
+  ta.addEventListener('input', ()=>{
+    status.textContent = '同步中…';
+    clearTimeout(timer);
+    timer = setTimeout(()=>{
+      noteRef.set(ta.value)
+        .then(() => { status.textContent = '雲端已同步 ✓ ' + new Date().toLocaleTimeString('zh-TW'); })
+        .catch(() => { status.textContent = '同步失敗'; });
+    }, 600);
+  });
+}
+
+// 2. 載入打勾檢查清單
+function loadChecklist(d, items){
+  const box = document.getElementById('checklist-'+d);
+  if(!box) return;
+  const listRef = db.ref('checklist-day'+d);
+  listRef.on('value', (snapshot) => {
+    const state = snapshot.val() || {};
+    box.innerHTML = '';
+    items.forEach((label, i)=>{
+      const row = document.createElement('div');
+      row.className = 'check-item';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!state[i];
+      cb.addEventListener('change', ()=>{ state[i] = cb.checked; listRef.set(state); });
+      const span = document.createElement('span');
+      span.textContent = label;
+      row.appendChild(cb); row.appendChild(span);
+      box.appendChild(row);
+    });
+  });
+}
+
+const checklists = {
+  1: ['SIM卡/網路確認', '飯店Check-in確認', '天神屋台或晚餐規劃'],
+  2: ['交通卡儲值', '門司港駅拍照', '燒咖哩午餐店家'],
+  3: ['查系島巴士時刻表', '海景咖啡廳選擇'],
+  4: ['由布院之森車票預約', '金鱗湖散步路線'],
+  5: ['地獄巡り共通券', '龜之井巴士時間確認'],
+  6: ['太宰府御守購買清單', '市區補貨購物清單'],
+  7: ['航班/登機確認', '行李秤重']
+};
+
+// 3. 核心監聽：動態渲染兼具「精美外觀」與「即時編輯/刪除」功能的行程卡片
+function listenCustomStops(d) {
+  db.ref('custom-stops-day'+d).on('value', (snapshot) => {
+    renderCustomStops(d, snapshot.val() || []);
+  });
+}
+
+function renderCustomStops(d, stops){
+  const box = document.getElementById('custom-list-'+d);
+  box.innerHTML = '';
+  stops.forEach((s, idx)=>{
+    if (!s) return;
+    const row = document.createElement('div');
+    row.className = 'stop-card';
+    
+    // 時間輸入框
+    const timeInput = document.createElement('input');
+    timeInput.type = 'text'; timeInput.className = 'ci-time'; timeInput.value = s.time || '';
+    timeInput.placeholder = '填入時間';
+    
+    // 景點內容大框
+    const contentWrap = document.createElement('div');
+    
+    // 景點標題輸入框
+    const placeInput = document.createElement('input');
+    placeInput.type = 'text'; placeInput.className = 'ci-place'; placeInput.value = s.place || '';
+    placeInput.placeholder = '填入景點或交通名稱';
+    
+    // 詳細備註輸入框
+    const noteInput = document.createElement('input');
+    noteInput.type = 'text'; noteInput.className = 'ci-note'; noteInput.value = s.note || '';
+    noteInput.placeholder = '填入詳細路線、車資或小筆記';
+    
+    // 功能按鈕列 (Google Map 自動連動)
+    const metaWrap = document.createElement('div');
+    metaWrap.className = 'ci-meta';
+    
+    const mapLink = document.createElement('a');
+    mapLink.className = 'ci-link'; mapLink.target = '_blank'; mapLink.textContent = 'Google Map 交通路線 →';
+    
+    const updateMapHref = ()=>{ 
+      mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((placeInput.value || 'Fukuoka') + ' Japan'); 
+    };
+    updateMapHref();
+    metaWrap.appendChild(mapLink);
+    
+    contentWrap.appendChild(placeInput);
+    contentWrap.appendChild(noteInput);
+    contentWrap.appendChild(metaWrap);
+    
+    // 刪除按鈕
+    const delBtn = document.createElement('button');
+    delBtn.className = 'ci-del'; delBtn.textContent = '刪除';
+    delBtn.onclick = ()=>{ 
+      if(confirm('確定要刪除這條行程嗎？')) {
+        stops.splice(idx, 1); 
+        db.ref('custom-stops-day'+d).set(stops); 
+      }
+    };
+    
+    // 輸入防震抖儲存機制
+    let timer;
+    const debSave = ()=>{
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        stops[idx] = { time: timeInput.value, place: placeInput.value, note: noteInput.value };
+        db.ref('custom-stops-day'+d).set(stops);
+        updateMapHref();
+      }, 500);
+    };
+    
+    [timeInput, placeInput, noteInput].forEach(el => el.addEventListener('input', debSave));
+    
+    row.appendChild(timeInput); 
+    row.appendChild(contentWrap);
+    row.appendChild(delBtn);
+    box.appendChild(row);
+  });
+}
+
+// 新增行程空白節點
+function addCustomStop(d){
+  const ref = db.ref('custom-stops-day'+d);
+  ref.once('value').then(snapshot => {
+    const stops = snapshot.val() || [];
+    stops.push({ time:'', place:'', note:'' });
+    ref.set(stops);
+  });
+}
+
+// 啟動所有監聽機制
+days.forEach(d => { loadNote(d); loadChecklist(d, checklists[d]); listenCustomStops(d); });
+</script>
+</body>
+</html>
